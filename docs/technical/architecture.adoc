@@ -200,6 +200,21 @@ diesen Anforderungen ergeben, und verweist auf die zugehörigen Entscheidungen.
 | [ADR-Referenz oder —]
 |===
 
+== Technische Dienste
+
+- Persistenz
+- Sicherheit
+- Narichten
+- Event Management
+- Infomationsaustausch
+
+=== Sicherheit DSGVO-Konform
+- Absichern von Nutzerdaten
+- Nutzerrechte von den Rollen (Zugriffsschutz)
+- Zahlungsicherheit
+- Echtheit der Nutzer (Integrität)
+- 
+
 == Architekturentscheidungen
 
 _Architekturentscheidungen (Architecture Decision Records, ADRs) dokumentieren
