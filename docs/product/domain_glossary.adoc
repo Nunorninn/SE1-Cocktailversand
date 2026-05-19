@@ -56,26 +56,77 @@ Es beschreibt die Realität des Problemraums, nicht die Datenbankstruktur._
 [plantuml, domain-model, svg]
 ....
 @startuml
-' Beispiel — bitte durch das echte Domänenmodell ersetzen
 
-entity Nutzer {
-  Name
-  E-Mail
+
+
+class Bestellung {
+  +Bestellnummer : int
+  +Datum : date
+  +Status : int
 }
 
-entity Bestellung {
-  Bestellnummer
-  Datum
-  Status
+class PrivPers {
+  +Name : string
+  +E-Mail : string
+  +Postleitzahl : string
+  +Land : string
+  +Straße / HausNr : string
 }
 
-entity Produkt {
-  Bezeichnung
-  Preis
+class Veranstalter {
+  +Name : string
+  +EventNr : int
+  +E-Mail : string
+  +Postleitzahl : string
+  +Land : string
+  +Straße / HausNr : string
 }
 
-Nutzer "1" --> "0..*" Bestellung : gibt auf
-Bestellung "1" --> "1..*" Produkt : enthält
+class Mitarbeiter {
+  +MitID : string
+  +Name : string
+  +BarNr : int
+  +Postleitzahl : string
+  +Land : string
+  +Straße / HausNr : string
+}
+
+class Barbetreiber{
+  +BarNr : int
+  +BarName : string
+  +Name : string
+  +Postleitzahl : string
+  +Land : string
+  +Straße / HausNr : string
+}
+
+class Cocktail{
+  +ProduktID : string
+  +ProduktName : string
+}
+
+class Zutaten{
+  +ZutID : string
+  +ZutBezeichnung : string
+  +Anzahl : int
+  +Allergen : string
+}
+
+class Lieferant{
+  +Name : string
+  +LiefID : string
+  +Bewertung : double
+  +Bestellnummer : string
+}
+
+Veranstalter "1" --> "0..*" Bestellung : gibt auf
+PrivPers "1" --> "0..*" Bestellung : gibt auf
+Bestellung "1" --> "1..*" Cocktail : enthält
+Cocktail "1" --> "1..*" Zutaten : besitzt
+Bestellung "1" --> "0..*" Barbetreiber : Aufträge
+Barbetreiber "1" --> "0..*" Mitarbeiter : verteilt Aufträge
+Bestellung "1" --> "0..*" Lieferant : fährt aus
+
 
 @enduml
 ....
