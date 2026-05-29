@@ -199,7 +199,13 @@ diesen Anforderungen ergeben, und verweist auf die zugehörigen Entscheidungen.
 | [Technische Konsequenz]
 | [ADR-Referenz oder —]
 |===
-
+== Architektur relevante Anforderungen
+- Listen von Aufträgen und Coktails
+- DSGVO-Konform
+- User-Rechte
+- E-Mail oder Narichten versenden
+- Lieferzeit
+- Zahlungsmethoden an den Dienstleister
 == Technische Dienste
 
 - Persistenz
